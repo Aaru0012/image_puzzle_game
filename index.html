@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>6-piece Image Puzzle</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+<h1>6-piece Image Puzzle</h1>
+
+<div class="controls">
+<input id="imgFile" type="file" accept="image/*">
+<button id="shuffleBtn">Shuffle</button>
+<button id="resetBtn">Reset</button>
+<button id="checkBtn">Check</button>
+<span id="message" aria-live="polite"></span>
+</div>
+
+<div id="puzzle" class="puzzle" tabindex="0" aria-label="Image puzzle"></div>
+
+<p class="hint">Click one tile, then click another tile to swap. You can also drag and drop tiles.</p>
+
+<footer>
+<p>Place an image named <code>puzzle.jpg</code> next to these files or use the upload button to use your own image.</p>
+</footer>
+
+<script src="script.js"></script>
+</main>
+</body>
+</html>
