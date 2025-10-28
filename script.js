@@ -38,13 +38,21 @@ function loadImage(src) {
   currentOrder = [];
   originalOrder = [];
 
+  // Use the actual rendered size of the puzzle to slice the image precisely
+  const puzzleWidth = puzzle.clientWidth;
+  const puzzleHeight = puzzle.clientHeight;
+  const sliceWidth = puzzleWidth / COLS;
+  const sliceHeight = puzzleHeight / ROWS;
+
   for (let i = 0; i < ROWS * COLS; i++) {
     const tile = document.createElement('div');
     tile.classList.add('tile');
     const x = i % COLS;
     const y = Math.floor(i / COLS);
     tile.style.backgroundImage = `url(${imgSrc})`;
-    tile.style.backgroundPosition = `${(-x * 100) / (COLS - 1)}% ${(-y * 100) / (ROWS - 1)}%`;
+    // Scale the image to the board size, then offset by exact pixel slices
+    tile.style.backgroundSize = `${puzzleWidth}px ${puzzleHeight}px`;
+    tile.style.backgroundPosition = `-${x * sliceWidth}px -${y * sliceHeight}px`;
 
     tile.dataset.index = i;
     tile.dataset.pos = i;
